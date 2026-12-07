@@ -1,0 +1,640 @@
+/* ==========================================================================
+   EyeParkWise - Hero / Login page styles
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Variables & base
+   -------------------------------------------------------------------------- */
+:root {
+  --yellow: #FFD21C;
+  --ink: #080D18;
+  --navy: #0C1422;
+  --road: #0A101C;
+  --walk: #18233A;
+  --text: #F2F4F7;
+  --muted: #A8B1BF;
+  --alert: #E87979;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--ink);
+  color: var(--text);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* --------------------------------------------------------------------------
+   2. Hero layout
+   -------------------------------------------------------------------------- */
+.hero {
+  --scene-h: min(50vh, 440px);
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    radial-gradient(900px 420px at 50% 38%, rgba(255, 210, 28, .035), transparent 70%),
+    linear-gradient(180deg, #0B1322 0%, #080D18 100%);
+}
+
+.hero.open {
+  --scene-h: min(34vh, 300px);
+}
+
+/* --------------------------------------------------------------------------
+   3. Navigation & brand
+   -------------------------------------------------------------------------- */
+nav {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px clamp(20px, 5vw, 64px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: -.02em;
+}
+
+.brand-mark {
+  display: block;
+  width: 44px;
+  height: 28px;
+  flex: none;
+}
+
+.brand-mark .eye-sclera {
+  stroke-width: 70;
+}
+
+.eye-pupil {
+  transform-box: view-box;
+}
+
+/* --------------------------------------------------------------------------
+   4. Buttons
+   -------------------------------------------------------------------------- */
+.btn {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 5px;
+  border: 1px solid rgba(188, 202, 224, .18);
+  color: var(--text);
+  background: transparent;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+
+.btn:hover {
+  background: rgba(255, 255, 255, .045);
+  border-color: rgba(188, 202, 224, .3);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+.btn.primary {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: #15130B;
+}
+
+.btn.primary:hover {
+  background: #FFE05A;
+}
+
+.start {
+  font-size: 14px;
+  padding: 11px 20px;
+  box-shadow: none;
+}
+
+/* --------------------------------------------------------------------------
+   5. Headline copy
+   -------------------------------------------------------------------------- */
+.copy {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 1440px);
+  text-align: left;
+  padding: 0 clamp(24px, 8vw, 120px) clamp(150px, 24vh, 220px);
+  margin: auto auto 0;
+  transition: padding .6s cubic-bezier(.22, 1, .36, 1);
+}
+
+.copy .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-height: none;
+  margin: 0 0 14px;
+  color: #B9A35A;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .09em;
+}
+
+.location-icon {
+  flex: none;
+  color: var(--yellow);
+}
+
+.copy .description {
+  max-height: 80px;
+  overflow: hidden;
+  transition: max-height .5s, opacity .4s, margin .5s;
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: clamp(15px, 1.5vw, 18px);
+  line-height: 1.6;
+  max-width: 440px;
+}
+
+h1 {
+  transition: font-size .6s cubic-bezier(.22, 1, .36, 1);
+  font-size: clamp(38px, 5vw, 64px);
+  line-height: 1.04;
+  letter-spacing: -.045em;
+  font-weight: 700;
+}
+
+h1 em {
+  font-style: normal;
+  color: var(--yellow);
+  text-shadow: none;
+}
+
+/* Headline and sign-in form when the login panel is open */
+.hero.open .copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 400px);
+  align-items: center;
+  gap: clamp(32px, 7vw, 112px);
+  padding-bottom: calc(var(--scene-h) + 28px);
+}
+
+.hero.open .copy .description {
+  max-height: 0;
+  opacity: 0;
+  margin-top: 0;
+}
+
+.hero.open .copy .eyebrow {
+  margin-bottom: 18px;
+}
+
+/* --------------------------------------------------------------------------
+   6. Start button / login panel (expand & collapse)
+   -------------------------------------------------------------------------- */
+.start-wrap,
+.panel {
+  display: grid;
+  transition:
+    grid-template-rows .6s cubic-bezier(.22, 1, .36, 1),
+    opacity .45s,
+    visibility 0s .6s;
+}
+
+.start-wrap {
+  grid-template-rows: 1fr;
+}
+
+.start-wrap > div {
+  overflow: hidden;
+  min-height: 0;
+  padding: 30px 0 6px;
+}
+
+.hero.open .start-wrap {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.panel {
+  grid-template-rows: 0fr;
+  width: min(400px, 100%);
+  opacity: 0;
+  visibility: hidden;
+}
+
+.panel > div {
+  overflow: hidden;
+  min-height: 0;
+  padding-top: 14px;
+}
+
+.hero.open .panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows .6s cubic-bezier(.22, 1, .36, 1) .05s,
+    opacity .5s .15s,
+    visibility 0s;
+}
+
+.hero.closing .panel {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows .6s cubic-bezier(.22, 1, .36, 1),
+    opacity .45s,
+    visibility 0s .6s;
+}
+
+.hero.open .panel.settled > div {
+  overflow: visible;
+}
+
+/* --------------------------------------------------------------------------
+   7. Login card
+   -------------------------------------------------------------------------- */
+.login {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+  margin: 0;
+  width: 100%;
+  padding: 20px 22px 22px;
+  border-radius: 10px;
+  background: rgba(14, 22, 38, .96);
+  border: 1px solid rgba(188, 202, 224, .14);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .34);
+}
+
+.login::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: none;
+}
+
+.login::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  z-index: -1;
+  display: none;
+}
+
+.login .btn.primary {
+  width: 100%;
+  border-radius: 5px;
+  padding: 11px;
+  box-shadow: none;
+}
+
+/* Close button */
+.close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #9AA6BC;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, .08);
+}
+
+.close:focus-visible {
+  outline: 2px solid var(--yellow);
+}
+
+/* --------------------------------------------------------------------------
+   8. Form fields
+   -------------------------------------------------------------------------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #C9D2E3;
+}
+
+.input {
+  position: relative;
+}
+
+.input input {
+  width: 100%;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: rgba(7, 12, 23, .45);
+  border: 1px solid rgba(188, 202, 224, .14);
+  border-radius: 5px;
+  padding: 11px 13px;
+  box-shadow: none;
+}
+
+.input input::placeholder {
+  color: #7C889F;
+}
+
+.input input:focus {
+  outline: none;
+  border-color: var(--yellow);
+  background: rgba(7, 12, 23, .6);
+  box-shadow: 0 0 0 2px rgba(255, 210, 28, .12);
+}
+
+.input.has-toggle input {
+  padding-right: 48px;
+}
+
+/* Show / hide password toggle */
+.toggle {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #9AA6BC;
+  cursor: pointer;
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.password-eye {
+  display: block;
+  width: 20px;
+  height: 20px;
+  overflow: visible;
+}
+
+.password-eye .eye-sclera {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 180ms ease;
+}
+
+.password-eye .eye-pupil {
+  transition: opacity 180ms ease;
+}
+
+/* Open follows the cursor; down is half-open and looks toward the keyboard. */
+.password-eye .eye-lid {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.password-eye[data-eye-state="down"] .eye-sclera {
+  transform: scaleY(.62);
+}
+
+/* Closed hides the pupil and leaves a clear eyelid line. */
+.password-eye[data-eye-state="closed"] .eye-sclera {
+  transform: scaleY(.12);
+}
+
+.password-eye[data-eye-state="closed"] .eye-pupil {
+  opacity: 0;
+}
+
+.password-eye[data-eye-state="closed"] .eye-lid {
+  opacity: 1;
+}
+
+.toggle:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, .08);
+}
+
+/* Remember me / forgot password row */
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #C9D2E3;
+  cursor: pointer;
+}
+
+.remember input {
+  accent-color: var(--yellow);
+  width: 16px;
+  height: 16px;
+}
+
+.forgot {
+  color: var(--yellow);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.forgot:hover {
+  text-decoration: underline;
+}
+
+.forgot:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.form-error {
+  font-size: 13px;
+  font-weight: 600;
+  color: #FF8A8A;
+}
+
+.form-error[hidden] {
+  display: none;
+}
+
+.demo-note {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   9. Street scene (SVG)
+   -------------------------------------------------------------------------- */
+.scene {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: var(--scene-h);
+  opacity: .48;
+  filter: saturate(.45);
+  transition: height .7s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* --------------------------------------------------------------------------
+   10. Animations
+   -------------------------------------------------------------------------- */
+.drive {
+  animation: drive linear infinite;
+}
+
+.d1 { animation-duration: 72s; }
+.d2 { animation-duration: 84s; animation-delay: -12s; }
+.d3 { animation-duration: 78s; animation-delay: -6s; }
+
+@keyframes drive {
+  from { transform: translateX(-720px); }
+  to   { transform: translateX(1960px); }
+}
+
+.beam {
+  opacity: .35;
+}
+
+.det {
+  opacity: .6;
+}
+
+.scan {
+  opacity: .35;
+}
+
+.pulse {
+  opacity: .75;
+}
+
+.rec {
+  opacity: .75;
+}
+
+/* --------------------------------------------------------------------------
+   11. Responsive & accessibility
+   -------------------------------------------------------------------------- */
+@media (max-height: 620px) {
+  .hero.open .copy {
+    padding-bottom: calc(var(--scene-h) + 16px);
+  }
+}
+
+@media (max-width: 760px) {
+  .hero.open {
+    overflow: visible;
+  }
+
+  .hero.open .copy {
+    flex: 0 0 auto;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding-bottom: calc(var(--scene-h) + 24px);
+  }
+
+  .hero.open .panel {
+    width: min(100%, 440px);
+  }
+}
+
+@media (max-width: 480px) {
+  .copy .eyebrow {
+    font-size: 9px;
+    letter-spacing: .08em;
+  }
+
+  .login {
+    padding: 20px 18px;
+  }
+
+  .row {
+    gap: 12px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+
+  .password-eye .eye-sclera,
+  .password-eye .eye-pupil,
+  .password-eye .eye-lid {
+    transition: none !important;
+  }
+
+  .drive,
+  .beam,
+  .scan,
+  .pulse,
+  .rec {
+    animation: none;
+  }
+
+  .det {
+    animation: none;
+    opacity: 1;
+  }
+
+  .d1 { transform: translateX(120px); }
+  .d2 { transform: translateX(1150px); }
+  .d3 { transform: translateX(-400px); }
+}

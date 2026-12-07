@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Violation Log · EyeParkWise</title>
+<link rel="icon" type="image/svg+xml" href="../assets/eyeparkwise-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/shared.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+<link rel="stylesheet" href="../css/violation-log.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.2 3.1a.5.5 0 0 0 .8-.4V8.3a.5.5 0 0 0-.8-.4L16 11"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
+</svg>
+
+<div class="app">
+  <aside class="sidebar surface raised" id="sidebar" aria-label="Primary">
+    <div class="brand"><img class="brand-mark" src="../assets/eyeparkwise-logo.svg" alt="">EyeParkWise</div>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="dashboard.html"><svg class="ic" aria-hidden="true"><use href="#i-dash"/></svg>Dashboard</a>
+      <a data-route="liveMonitor"><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg>Live Monitor<em>Soon</em></a>
+      <a href="violation-log.html" class="active" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>Violation Log</a>
+      <a href="system-settings.html"><svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg>System Settings</a>
+    </nav>
+    <div class="side-foot">
+      <p class="status"><i class="dot off"></i>Backend not connected</p>
+      <div class="user">
+        <span id="userEmail" title="Demo session">demo</span>
+        <button class="icon-btn" id="logout" type="button" aria-label="Log out"><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></button>
+      </div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main">
+    <header class="top">
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      <div>
+        <h1>Violation Log</h1>
+        <p>Review parking incidents captured by your cameras.</p>
+      </div>
+      <div class="notification">
+        <button class="icon-btn notification-btn" id="notificationBtn" type="button" aria-label="Notifications" aria-controls="notificationMenu" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></button>
+        <section class="notification-menu surface raised" id="notificationMenu" aria-labelledby="notificationTitle" hidden>
+          <h2 id="notificationTitle">Notifications</h2>
+          <p class="notification-empty">Notifications will appear here when camera alerts are connected.</p>
+        </section>
+      </div>
+    </header>
+
+    <div class="notice" role="note">
+      <svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>
+      <p><strong>Demonstration mode.</strong> Incident records are sample data, and evidence previews are not connected to camera footage.</p>
+    </div>
+
+    <section class="vlog-stats" aria-label="Incident summary">
+      <article class="card surface vlog-stat">
+        <p class="lbl">Incidents <span class="tag">Demo</span></p>
+        <p class="val" id="statCount">—</p>
+        <p class="sub" id="statPeriod">This month</p>
+      </article>
+      <article class="card surface vlog-stat">
+        <p class="lbl">Average Duration</p>
+        <p class="val" id="statAverage">—</p>
+        <p class="sub">Time parked before capture ended</p>
+      </article>
+    </section>
+
+    <section class="card surface vlog-card" aria-labelledby="incidentsHeading">
+      <div class="sec-h">
+        <h2 id="incidentsHeading">Incident Records</h2>
+        <span class="vlog-count" aria-live="polite"><b id="resultCount">0</b> incidents</span>
+      </div>
+
+      <div class="vlog-toolbar">
+        <div class="range-control">
+          <span class="vlog-label" id="rangeLabel">Reporting period</span>
+          <div class="range-buttons" role="group" aria-labelledby="rangeLabel">
+            <button type="button" data-range="today" aria-pressed="false">Today</button>
+            <button type="button" data-range="week" aria-pressed="false">This week</button>
+            <button type="button" data-range="month" aria-pressed="true">This month</button>
+          </div>
+        </div>
+        <label class="vlog-field" for="search">
+          <span class="vlog-label">Search</span>
+          <input class="vlog-input" id="search" type="search" placeholder="Incident ID or plate number" autocomplete="off">
+        </label>
+        <label class="vlog-field" for="cameraFilter">
+          <span class="vlog-label">Camera</span>
+          <select class="vlog-input" id="cameraFilter">
+            <option value="">All cameras</option>
+            <option value="CAM-01">CAM-01</option>
+            <option value="CAM-02">CAM-02</option>
+            <option value="CAM-03">CAM-03</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="table-wrap vlog-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Incident ID</th>
+              <th scope="col">Date &amp; Time</th>
+              <th scope="col">Plate Number</th>
+              <th scope="col">Vehicle Type</th>
+              <th scope="col">Duration Parked</th>
+              <th scope="col">Camera</th>
+              <th scope="col">Evidence</th>
+            </tr>
+          </thead>
+          <tbody id="incidentRows"></tbody>
+        </table>
+      </div>
+      <p class="vlog-empty" id="emptyState" hidden>No incidents match your filters.</p>
+    </section>
+  </main>
+</div>
+
+<dialog class="evidence-dialog" id="evidenceDialog" aria-labelledby="evidenceTitle">
+  <div class="evidence-heading">
+    <div>
+      <h2 id="evidenceTitle">Incident Evidence</h2>
+      <p id="evidenceIncident"></p>
+    </div>
+    <button class="icon-btn" id="closeEvidence" type="button" aria-label="Close evidence viewer"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="evidence-tabs" role="group" aria-label="Evidence type">
+    <button type="button" data-evidence-type="photo" aria-pressed="true">Photo</button>
+    <button type="button" data-evidence-type="video" aria-pressed="false">Video</button>
+  </div>
+  <div class="evidence-preview" id="evidencePreview" role="status"></div>
+  <dl class="evidence-details" id="evidenceDetails"></dl>
+</dialog>
+
+<script src="../js/violation-log.js"></script>
+<script src="../js/notifications.js"></script>
+</body>
+</html>

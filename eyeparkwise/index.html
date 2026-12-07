@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EyeParkWise: Smarter parking. Safer streets.</title>
+<link rel="icon" type="image/svg+xml" href="assets/eyeparkwise-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/login.css">
+<script src="js/eye-tracking.js" defer></script>
+<script src="js/password-toggle.js" defer></script>
+</head>
+<body>
+<main class="hero" id="hero">
+  <nav aria-label="Main">
+    <div class="brand">
+      <svg class="brand-mark" data-eye viewBox="0 0 1300 768" role="img" aria-label="EyeParkWise logo">
+        <path d="M242 65C91 211 64 328 64 384s27 173 178 319" fill="none" stroke="#FFD21C" stroke-linecap="round" stroke-linejoin="round" stroke-width="60"/>
+        <path d="M1058 65c151 146 178 263 178 319s-27 173-178 319" fill="none" stroke="#FFD21C" stroke-linecap="round" stroke-linejoin="round" stroke-width="60"/>
+        <circle class="eye-sclera" cx="648" cy="364" r="197" fill="none" stroke="#F2F4F7" stroke-width="70"/>
+        <g class="eye-pupil" data-center-x="648" data-center-y="364" data-radius="92" transform="translate(648 364)">
+          <circle r="92" fill="#080D18"/>
+          <circle cx="-25" cy="-34" r="27" fill="#F2F4F7"/>
+        </g>
+      </svg>
+      EyeParkWise
+    </div>
+  </nav>
+
+  <section class="copy">
+    <div class="intro">
+      <p class="eyebrow"><svg class="location-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>SAN DIEGO STREET · SAMPALOC, MANILA</p>
+      <h1>Welcome to<br><em>EyeParkWise</em></h1>
+      <p class="description">Review camera activity and parking incidents from one place.</p>
+      <div class="start-wrap"><div><button class="btn primary start" type="button" id="start" aria-expanded="false" aria-controls="loginPanel">Sign in</button></div></div>
+    </div>
+    <div class="panel" id="loginPanel"><div><form class="login" action="#" method="post" novalidate>
+      <button class="close" type="button" id="close" aria-label="Close login"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="field">
+        <label for="email">Email</label>
+        <div class="input"><input id="email" type="email" name="email" placeholder="you@agency.gov" autocomplete="username" required></div>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input has-toggle">
+          <input id="password" type="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+          <button class="toggle" type="button" id="toggle" aria-label="Show password" aria-pressed="false" aria-controls="password">
+            <svg class="password-eye" data-eye data-eye-state="closed" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+              <ellipse class="eye-sclera" cx="20" cy="20" rx="16" ry="12" fill="#F2F4F7"/>
+              <g class="eye-pupil" data-center-x="20" data-center-y="20" data-radius="5" transform="translate(20 20)">
+                <circle r="5" fill="#080D18"/>
+                <circle cx="-1.5" cy="-2" r="1.4" fill="#FFFFFF"/>
+              </g>
+              <path class="eye-lid" d="M4 20Q20 30 36 20"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="row">
+        <label class="remember"><input type="checkbox" name="remember"> Keep me signed in</label>
+        <a class="forgot" href="#forgot">Forgot password?</a>
+      </div>
+      <button class="btn primary" type="submit">Log in</button>
+      <p class="form-error" id="formError" role="alert" hidden></p>
+      <p class="demo-note">Demo login: any valid email and a password of 6+ characters. No real authentication is connected yet.</p>
+    </form></div></div>
+  </section>
+
+  <svg class="scene" viewBox="-480 0 2400 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Animated street scene: a camera detects an illegally parked car while traffic passes">
+    <defs>
+      <linearGradient id="beamG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD21C" stop-opacity=".38"/><stop offset="1" stop-color="#FFD21C" stop-opacity=".02"/></linearGradient>
+      <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#080D18" stop-opacity="0"/><stop offset="1" stop-color="#080D18" stop-opacity=".0"/></linearGradient>
+      <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="14" fill="#E87979" opacity=".55"/></pattern>
+      <symbol id="car" viewBox="0 0 200 70">
+        <path d="M8 50Q8 40 20 38L50 35 68 15Q72 10 80 10H128Q136 10 142 16L158 35 184 39Q194 41 194 51V56H8Z" fill="currentColor"/>
+        <path d="M74 17Q76 14 80 14H100V34H58ZM106 14H127Q131 14 134 18L148 34H106Z" fill="#0A101C" opacity=".78"/>
+        <rect x="186" y="43" width="8" height="5" rx="2" fill="#FFE27A"/><rect x="8" y="43" width="6" height="5" rx="2" fill="#E87979"/>
+        <g fill="#0A101C"><circle cx="48" cy="56" r="13"/><circle cx="152" cy="56" r="13"/></g>
+        <g fill="#9AA6BC"><circle cx="48" cy="56" r="5.5"/><circle cx="152" cy="56" r="5.5"/></g>
+      </symbol>
+      <g id="sk" fill="#121C2D">
+        <rect x="0" y="210" width="90" height="120"/><rect x="100" y="150" width="70" height="180"/><rect x="180" y="230" width="110" height="100"/>
+        <rect x="300" y="120" width="80" height="210"/><rect x="390" y="200" width="120" height="130"/><rect x="520" y="170" width="70" height="160"/>
+        <rect x="1020" y="140" width="90" height="190"/><rect x="1120" y="215" width="100" height="115"/><rect x="1230" y="110" width="76" height="220"/><rect x="1316" y="190" width="124" height="140"/>
+      </g>
+    </defs>
+
+    <!-- skyline -->
+    <use href="#sk"/>
+    <g fill="#121C2D"><rect x="-480" y="180" width="100" height="150"/><rect x="-370" y="230" width="110" height="100"/><rect x="-250" y="130" width="80" height="200"/><rect x="-160" y="205" width="120" height="125"/><rect x="-30" y="250" width="40" height="80"/>
+    <rect x="1450" y="235" width="90" height="95"/><rect x="1550" y="150" width="80" height="180"/><rect x="1640" y="215" width="120" height="115"/><rect x="1770" y="115" width="70" height="215"/><rect x="1850" y="200" width="70" height="130"/></g>
+    <g fill="#FFD21C" opacity=".3"><rect x="-455" y="204" width="6" height="8"/><rect x="-228" y="154" width="6" height="8"/><rect x="-130" y="230" width="6" height="8"/><rect x="1575" y="176" width="6" height="8"/><rect x="1795" y="142" width="6" height="8"/><rect x="1670" y="240" width="6" height="8"/></g>
+    <g fill="#FFD21C" opacity=".35"><rect x="114" y="170" width="6" height="8"/><rect x="138" y="196" width="6" height="8"/><rect x="316" y="146" width="6" height="8"/><rect x="346" y="200" width="6" height="8"/><rect x="1040" y="170" width="6" height="8"/><rect x="1252" y="140" width="6" height="8"/><rect x="1262" y="190" width="6" height="8"/><rect x="1340" y="214" width="6" height="8"/></g>
+
+    <!-- sidewalk and road -->
+    <rect x="-480" y="300" width="2400" height="34" fill="var(--walk)"/>
+    <rect x="-480" y="330" width="2400" height="4" fill="#243250"/>
+    <rect x="-480" y="334" width="2400" height="106" fill="var(--road)"/>
+    <line x1="-480" y1="404" x2="1920" y2="404" stroke="#3A4766" stroke-width="3" stroke-dasharray="44 36"/>
+
+    <!-- no parking zone -->
+    <rect x="560" y="334" width="360" height="5" fill="url(#hatch)"/>
+    <g>
+      <rect x="538" y="236" width="4" height="68" fill="#4A5878"/>
+      <rect x="520" y="204" width="40" height="40" rx="8" fill="#F2F4F7"/>
+      <circle cx="540" cy="224" r="13" fill="none" stroke="#E87979" stroke-width="3"/>
+      <text x="540" y="230" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="17" fill="#0A101C">P</text>
+      <line x1="531" y1="233" x2="549" y2="215" stroke="#E87979" stroke-width="3"/>
+    </g>
+
+    <!-- camera pole + beam -->
+    <polygon class="beam" points="1010,132 590,334 900,334" fill="url(#beamG)"/>
+    <rect x="1024" y="130" width="6" height="176" fill="#4A5878"/>
+    <g transform="rotate(-24 1022 128)"><rect x="990" y="116" width="46" height="22" rx="6" fill="#E8EDF7"/><circle cx="992" cy="127" r="7" fill="#0A101C"/><circle cx="992" cy="127" r="3" fill="#FFD21C"/></g>
+    <circle class="rec" cx="1030" cy="108" r="4" fill="#E87979"/>
+
+    <!-- parked car -->
+    <use href="#car" x="650" y="262" width="220" height="77" style="color:#8FA0BE"/>
+
+    <!-- detection overlay -->
+    <g class="det">
+      <g fill="none" stroke="#FFD21C" stroke-width="2.5" stroke-linecap="round">
+        <path d="M636 276V258H654"/><path d="M866 258H884V276"/><path d="M636 322V340H654"/><path d="M866 340H884V322"/>
+      </g>
+      <rect class="scan" x="640" y="262" width="3" height="72" fill="#FFD21C" opacity=".9"/>
+      <line x1="760" y1="240" x2="760" y2="256" stroke="#FFD21C" stroke-width="2" stroke-dasharray="3 3" opacity=".8"/>
+      <g transform="translate(641 202)">
+        <circle class="pulse" cx="19" cy="19" r="19" fill="#E87979" opacity=".2"/>
+        <path d="M19 6 31 29H7Z" fill="#E87979" stroke="#E87979" stroke-width="5" stroke-linejoin="round"/>
+        <rect x="17.4" y="14" width="3.2" height="8.5" rx="1.6" fill="#fff"/><circle cx="19" cy="26" r="1.9" fill="#fff"/>
+        <rect x="46" y="2" width="186" height="34" rx="11" fill="#FFD21C"/>
+        <rect x="46" y="2" width="186" height="17" rx="11" fill="#fff" opacity=".18"/>
+        <text x="60" y="24" font-family="Space Grotesk,sans-serif" font-size="14" font-weight="700" fill="#171200" letter-spacing=".02em">NCR 4821</text>
+        <rect x="140" y="11" width="1" height="16" fill="#171200" opacity=".25"/>
+        <text x="152" y="23.5" font-family="Space Grotesk,sans-serif" font-size="11.5" font-weight="600" fill="#171200" opacity=".8">No parking</text>
+      </g>
+    </g>
+
+    <!-- traffic -->
+    <use class="drive d1" href="#car" x="0" y="337" width="220" height="77" style="color:#FFD21C"/>
+    <use class="drive d2" href="#car" x="0" y="337" width="220" height="77" style="color:#E5E9F2"/>
+    <use class="drive d3" href="#car" x="0" y="337" width="220" height="77" style="color:#5B6B8C"/>
+
+    <!-- bottom fade -->
+    <rect x="-480" y="420" width="2400" height="20" fill="#080D18" opacity=".5"/>
+  </svg>
+</main>
+<script src="js/login.js" defer></script>
+</body>
+</html>
